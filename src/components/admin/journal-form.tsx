@@ -171,6 +171,11 @@ export function JournalForm({
 
       <div>
         <span className="font-sans text-espresso/70">Content (Markdown)</span>
+        <p className="mt-1 font-sans text-xs text-espresso/50">
+          Don&apos;t repeat the title as a heading here — it&apos;s already shown above the
+          article. Start straight with your first paragraph, and use ## for any section
+          headings within the piece.
+        </p>
         <div className="mt-2 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <textarea
             required

@@ -34,34 +34,54 @@ export default async function AdminOrdersPage({
     ? (statusParam as OrderStatus)
     : undefined;
 
-  const orders = await prisma.order.findMany({
-    where: status ? { status } : {},
-    include: { address: true, items: true },
-    orderBy: { createdAt: "desc" },
-  });
+  const [orders, statusSummary, overallSummary] = await Promise.all([
+    prisma.order.findMany({
+      where: status ? { status } : {},
+      include: { address: true, items: true },
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.order.groupBy({ by: ["status"], _count: true, _sum: { total: true } }),
+    prisma.order.aggregate({ _count: true, _sum: { total: true } }),
+  ]);
+
+  const summaryByStatus = Object.fromEntries(
+    statusSummary.map((s) => [s.status, { count: s._count, total: s._sum.total ?? 0 }]),
+  ) as Partial<Record<OrderStatus, { count: number; total: number }>>;
 
   return (
     <div>
       <h1 className="font-display text-3xl text-espresso">Orders</h1>
 
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8">
         <Link
           href="/admin/orders"
-          className={`rounded-full border px-4 py-1 font-sans text-sm ${
-            !status ? "border-terracotta text-terracotta" : "border-cocoa/25 text-espresso/60"
+          className={`rounded-xl border p-4 transition-colors ${
+            !status ? "border-terracotta bg-terracotta/5" : "border-cocoa/15 bg-cream hover:border-cocoa/30"
           }`}
         >
-          All
+          <p className="font-sans text-xs uppercase tracking-widest text-cocoa">All</p>
+          <p className="mt-2 font-display text-2xl text-espresso">{overallSummary._count}</p>
+          <p className="mt-1 font-sans text-sm text-espresso/60">
+            {formatNaira(overallSummary._sum.total ?? 0)}
+          </p>
         </Link>
         {tabs.map((t) => (
           <Link
             key={t}
             href={`/admin/orders?status=${t}`}
-            className={`rounded-full border px-4 py-1 font-sans text-sm ${
-              status === t ? "border-terracotta text-terracotta" : "border-cocoa/25 text-espresso/60"
+            className={`rounded-xl border p-4 transition-colors ${
+              status === t ? "border-terracotta bg-terracotta/5" : "border-cocoa/15 bg-cream hover:border-cocoa/30"
             }`}
           >
-            {t.replaceAll("_", " ")}
+            <p className="font-sans text-xs uppercase tracking-widest text-cocoa">
+              {t.replaceAll("_", " ")}
+            </p>
+            <p className="mt-2 font-display text-2xl text-espresso">
+              {summaryByStatus[t]?.count ?? 0}
+            </p>
+            <p className="mt-1 font-sans text-sm text-espresso/60">
+              {formatNaira(summaryByStatus[t]?.total ?? 0)}
+            </p>
           </Link>
         ))}
       </div>

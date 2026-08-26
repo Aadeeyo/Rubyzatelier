@@ -10,6 +10,7 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@google-analytics/data": "^7.0.0",
     "@neondatabase/serverless": "^1.1.0",
     "@netlify/blobs": "^10.7.11",
     "@prisma/adapter-neon": "^7.9.1",

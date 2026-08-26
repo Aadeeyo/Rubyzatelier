@@ -65,7 +65,7 @@ export default async function JournalArticlePage({
         </div>
       )}
 
-      <div className="prose prose-lg mt-10 max-w-none text-espresso prose-headings:font-display prose-headings:text-espresso prose-a:text-terracotta">
+      <div className="prose prose-lg mt-10 max-w-none text-espresso prose-headings:font-display prose-headings:text-espresso prose-a:text-terracotta prose-h1:text-2xl sm:prose-h1:text-3xl">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{entry.content}</ReactMarkdown>
       </div>
     </article>
