@@ -223,6 +223,13 @@ model Order {
   dispatchedAt        DateTime?
   dispatchEmailSentAt DateTime?
 
+  // Post-delivery review request tracking - deliveredAt stamps the first
+  // time status flips to DELIVERED, reviewRequestSentAt dedups the daily
+  // scheduled email so it only ever goes out once per order.
+  deliveredAt         DateTime?
+  reviewRequestSentAt DateTime?
+  review              Review?
+
   createdAt     DateTime    @default(now())
   updatedAt     DateTime    @updatedAt
 }
@@ -268,4 +275,14 @@ model Testimonial {
   status       TestimonialStatus @default(DRAFT)
   createdAt    DateTime          @default(now())
   updatedAt    DateTime          @updatedAt
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  order        Order    @relation(fields: [orderId], references: [id])
+  orderId      String   @unique
+  customerName String
+  rating       Int
+  note         String?
+  createdAt    DateTime @default(now())
 }

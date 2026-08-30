@@ -1,0 +1,56 @@
+name: Deploy to Netlify
+
+# Builds the site on GitHub's own runners (a separate, unrelated pool of free
+# minutes from Netlify's) and pushes the finished build straight to Netlify
+# via the CLI - a fallback path for when Netlify's own build-minute
+# allowance is exhausted and its git-triggered auto-deploy can't run.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Only DATABASE_URL is needed here - it's the one secret the static
+      # pages (/, /journal, /sitemap.xml) actually read during prerendering.
+      # Everything else (Resend, GA4, Brevo, session signing, etc.) is only
+      # touched at runtime, and Netlify injects those correctly for the
+      # deployed functions regardless of how the deploy was triggered.
+      - name: Build
+        run: npm run build
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Install Netlify CLI
+        run: npm install -g netlify-cli
+
+      # netlify build normally re-runs the build command itself, resolving
+      # this site's environment variables through Netlify's API - which
+      # returns masked placeholders for anything marked as a secret value,
+      # breaking Prisma. Swapping the build command for a no-op here means
+      # netlify build only runs the @netlify/plugin-nextjs transform step
+      # against the real output the previous step already produced.
+      - name: Transform build output for Netlify
+        run: |
+          sed -i 's/command = "npm run build"/command = "echo already built"/' netlify.toml
+          netlify build
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
+      - name: Deploy to Netlify
+        run: netlify deploy --prod
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}

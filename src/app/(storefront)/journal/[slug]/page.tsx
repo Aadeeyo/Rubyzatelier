@@ -42,11 +42,11 @@ export default async function JournalArticlePage({
           {COLLECTION_COPY[entry.relatedCollection].label}
         </p>
       )}
-      <h1 className="mt-2 font-display text-4xl text-espresso sm:text-5xl">
+      <h1 className="mt-1 font-display text-4xl text-espresso sm:text-5xl">
         {entry.title}
       </h1>
       {entry.publishedAt && (
-        <p className="mt-3 font-sans text-sm text-espresso/50">
+        <p className="mt-2 font-sans text-sm text-espresso/50">
           {entry.publishedAt.toLocaleDateString("en-NG", {
             year: "numeric",
             month: "long",
@@ -56,7 +56,7 @@ export default async function JournalArticlePage({
       )}
 
       {entry.featuredImageUrl && (
-        <div className="mt-8 aspect-[16/9] overflow-hidden rounded-xl bg-cream">
+        <div className="mt-6 aspect-[16/9] overflow-hidden rounded-xl bg-cream">
           <img
             src={entry.featuredImageUrl}
             alt={entry.title}
@@ -65,7 +65,7 @@ export default async function JournalArticlePage({
         </div>
       )}
 
-      <div className="prose prose-lg mt-10 max-w-none text-espresso prose-headings:font-display prose-headings:text-espresso prose-a:text-terracotta prose-h1:text-2xl sm:prose-h1:text-3xl">
+      <div className="prose prose-lg mt-8 max-w-none text-espresso leading-normal prose-headings:font-display prose-headings:text-espresso prose-a:text-terracotta prose-h1:text-2xl sm:prose-h1:text-3xl prose-p:my-2 prose-p:leading-normal">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{entry.content}</ReactMarkdown>
       </div>
     </article>

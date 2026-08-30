@@ -52,6 +52,29 @@ export function ClothingRackIcon({ size = 24, className }: IconProps) {
   );
 }
 
+export function HeelIcon({
+  size = 24,
+  className,
+  filled = false,
+}: IconProps & { filled?: boolean }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill={filled ? "currentColor" : "none"}
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M3.5 16.8c0-1 .7-1.9 1.7-2.1l6.4-1.4c.8-.2 1.4-.9 1.4-1.7V8.8c0-.5.3-1 .8-1.2l3.6-1.4c.7-.3 1.4.2 1.4 1v6.3c0 2.3-1.9 4.2-4.2 4.2H5.6c-1.2 0-2.1-.9-2.1-2z" />
+      <path d="M18.8 13.5v4.3c0 .7-.5 1.2-1.2 1.2h-1.1c-.6 0-.9-.7-.5-1.1l1.4-1.7" />
+    </svg>
+  );
+}
+
 export function TikTokIcon({ size = 24, className }: IconProps) {
   return (
     <svg

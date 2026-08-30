@@ -262,6 +262,44 @@ export async function sendRepeatCustomerEmail(params: {
   });
 }
 
+export async function sendReviewRequestEmail(params: {
+  to: string;
+  customerName: string;
+  reviewUrl: string;
+  productNames: string[];
+}): Promise<EmailResult> {
+  const heels = [1, 2, 3, 4, 5]
+    .map(
+      (n) =>
+        `<a href="${params.reviewUrl}?rating=${n}" style="text-decoration:none;font-size:${16 + n * 4}px;margin:0 4px;">👠</a>`,
+    )
+    .join("");
+
+  const productLine =
+    params.productNames.length === 1
+      ? `your ${params.productNames[0]}`
+      : "your recent pieces";
+
+  const bodyHtml = `
+    <p>Hi ${firstName(params.customerName)},</p>
+    <p>How is ${productLine} making you feel? We'd love to know.</p>
+    <p style="text-align:center;margin:28px 0;">${heels}</p>
+    <p style="text-align:center;color:#a78665;font-size:13px;">Tap a heel to rate — from a quiet nod of approval to an absolute showstopper.</p>
+    <p style="margin-top:24px;">${button(params.reviewUrl, "Leave a Review")}</p>
+  `;
+
+  return send({
+    to: params.to,
+    subject: `How did ${productLine} make you feel?`,
+    html: emailShell({
+      preheader: `Tell us what you thought of ${productLine}.`,
+      bodyHtml,
+      unsubscribeEmail: params.to,
+    }),
+    logKey: `review-request ${params.to}`,
+  });
+}
+
 const MILESTONE_COPY: Record<5 | 10 | 20, { subject: string; line: string }> = {
   5: {
     subject: "5 orders and counting — thank you",

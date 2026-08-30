@@ -48,10 +48,17 @@ export async function updateOrderStatus(input: z.infer<typeof schema>) {
     order.status !== "REFUNDED";
 
   const isNewlyPaid = data.status === "PAID" && order.status !== "PAID";
+  const isNewlyDelivered = data.status === "DELIVERED" && order.status !== "DELIVERED";
 
   try {
     await prisma.$transaction(async (tx) => {
-      await tx.order.update({ where: { id: order.id }, data: { status: data.status } });
+      await tx.order.update({
+        where: { id: order.id },
+        data: {
+          status: data.status,
+          ...(isNewlyDelivered ? { deliveredAt: new Date() } : {}),
+        },
+      });
 
       if (isRestockingCancel) {
         for (const item of order.items) {
