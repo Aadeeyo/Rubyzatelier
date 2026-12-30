@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getPublishedJournalEntries } from "@/lib/journal";
+import { plainText } from "@/lib/utils";
 
 export async function JournalPreview() {
   const entries = await getPublishedJournalEntries(3);
@@ -40,7 +41,7 @@ export async function JournalPreview() {
                   {entry.title}
                 </h3>
                 {entry.excerpt && (
-                  <p className="mt-2 font-sans text-sm text-espresso/60">{entry.excerpt}</p>
+                  <p className="mt-2 font-sans text-sm text-espresso/60">{plainText(entry.excerpt)}</p>
                 )}
               </div>
             </Link>

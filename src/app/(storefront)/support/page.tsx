@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BUSINESS_PHONE_DISPLAY, STORE_ADDRESS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Support",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     question: "Do you have a physical store?",
-    answer: "We currently operate primarily online.",
+    answer: `Yes. You can find us at ${STORE_ADDRESS}. Message us on WhatsApp (${BUSINESS_PHONE_DISPLAY}) for directions before you visit.`,
   },
   {
     question: "Do you offer pickup?",

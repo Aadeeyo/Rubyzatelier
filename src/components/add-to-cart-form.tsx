@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { formatNaira, cn } from "@/lib/utils";
 import { useCartStore } from "@/lib/cart-store";
@@ -42,8 +43,10 @@ export function AddToCartForm({
     [variants],
   );
 
-  const [size, setSize] = useState(sizes[0] ?? "");
-  const [color, setColor] = useState<string | null>(colors[0] ?? null);
+  // Start on something the customer can actually buy.
+  const initial = variants.find((v) => v.quantity > 0) ?? variants[0];
+  const [size, setSize] = useState(initial?.size ?? "");
+  const [color, setColor] = useState<string | null>(initial?.color ?? null);
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
 
@@ -69,9 +72,8 @@ export function AddToCartForm({
       quantity,
     );
     setJustAdded(true);
-    setTimeout(() => {
-      router.back();
-    }, 600);
+    toast.success(`${productName} added to your cart.`);
+    setTimeout(() => setJustAdded(false), 1500);
   }
 
   return (
@@ -87,7 +89,10 @@ export function AddToCartForm({
             {sizes.map((s) => (
               <button
                 key={s}
-                onClick={() => setSize(s)}
+                onClick={() => {
+                  setSize(s);
+                  setQuantity(1);
+                }}
                 className={cn(
                   "rounded-full border px-4 py-2 font-sans text-base transition-colors",
                   size === s
@@ -111,7 +116,10 @@ export function AddToCartForm({
             {colors.map((c) => (
               <button
                 key={c}
-                onClick={() => setColor(c)}
+                onClick={() => {
+                  setColor(c);
+                  setQuantity(1);
+                }}
                 className={cn(
                   "rounded-full border px-4 py-2 font-sans text-base transition-colors",
                   color === c

@@ -3,12 +3,10 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { getSessionSecret } from "@/lib/session-secret";
 import type { AdminRole } from "@/generated/prisma/enums";
 
 const SESSION_COOKIE = "rz_admin_session";
-const secret = new TextEncoder().encode(
-  process.env.SESSION_SECRET ?? "dev-only-insecure-secret",
-);
 
 export interface AdminSessionPayload {
   sub: string;
@@ -33,7 +31,7 @@ export async function createAdminSession(payload: AdminSessionPayload) {
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(secret);
+    .sign(getSessionSecret());
 
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE, token, {
@@ -56,7 +54,7 @@ export async function getAdminSession(): Promise<AdminSessionPayload | null> {
   if (!token) return null;
 
   try {
-    const { payload } = await jwtVerify(token, secret);
+    const { payload } = await jwtVerify(token, getSessionSecret());
     return payload as unknown as AdminSessionPayload;
   } catch {
     return null;

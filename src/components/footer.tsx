@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { InstagramIcon, TikTokIcon } from "@/components/icons";
-
-const SOCIAL_HANDLE = "@shoprubzatelier";
+import {
+  BUSINESS_PHONE,
+  BUSINESS_PHONE_DISPLAY,
+  INSTAGRAM_HANDLE,
+  STORE_ADDRESS,
+  TIKTOK_HANDLE,
+} from "@/lib/site";
 
 export function Footer() {
   return (
@@ -15,20 +20,22 @@ export function Footer() {
             dates, and celebration.
           </p>
           <div className="mt-1 flex items-center gap-4">
+            {INSTAGRAM_HANDLE && (
+              <a
+                href={`https://www.instagram.com/${INSTAGRAM_HANDLE}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram @${INSTAGRAM_HANDLE}`}
+                className="text-espresso/60 transition-colors hover:text-terracotta"
+              >
+                <InstagramIcon size={20} />
+              </a>
+            )}
             <a
-              href="https://instagram.com/shoprubzatelier"
+              href={`https://www.tiktok.com/@${TIKTOK_HANDLE}`}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Instagram ${SOCIAL_HANDLE}`}
-              className="text-espresso/60 transition-colors hover:text-terracotta"
-            >
-              <InstagramIcon size={20} />
-            </a>
-            <a
-              href="https://www.tiktok.com/@shoprubzatelier"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`TikTok ${SOCIAL_HANDLE}`}
+              aria-label={`TikTok @${TIKTOK_HANDLE}`}
               className="text-espresso/60 transition-colors hover:text-terracotta"
             >
               <TikTokIcon size={20} />
@@ -80,15 +87,15 @@ export function Footer() {
             <span className="font-sans text-sm uppercase tracking-[0.2em] text-cocoa">
               Visit
             </span>
-            <span className="text-espresso/70">Ogijo, Ogun State</span>
-            <a href="tel:09060229398" className="text-espresso/70 hover:text-terracotta">
-              09060229398
+            <span className="max-w-52 text-espresso/70">{STORE_ADDRESS}</span>
+            <a href={`tel:${BUSINESS_PHONE}`} className="text-espresso/70 hover:text-terracotta">
+              {BUSINESS_PHONE_DISPLAY}
             </a>
             <span className="mt-1 text-sm text-espresso/50">
               Pickup available in Oriokuta, Ogijo
             </span>
             <span className="text-sm text-espresso/50">
-              Delivering to Ogijo, Itaoluwo, Lukosi &amp; beyond
+              Delivering to Ogijo, Itaoluwo, Lukosi &amp; across Nigeria
             </span>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getJournalEntryBySlug } from "@/lib/journal";
+import { plainText } from "@/lib/utils";
 import { COLLECTION_COPY } from "@/lib/collections";
 
 export async function generateMetadata({
@@ -16,11 +17,11 @@ export async function generateMetadata({
 
   return {
     title: entry.title,
-    description: entry.excerpt ?? undefined,
+    description: entry.excerpt ? plainText(entry.excerpt) : undefined,
     alternates: { canonical: `/journal/${entry.slug}` },
     openGraph: {
       title: entry.title,
-      description: entry.excerpt ?? undefined,
+      description: entry.excerpt ? plainText(entry.excerpt) : undefined,
       images: entry.featuredImageUrl ? [{ url: entry.featuredImageUrl }] : undefined,
     },
   };

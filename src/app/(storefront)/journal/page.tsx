@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedJournalEntries } from "@/lib/journal";
+import { plainText } from "@/lib/utils";
 import { COLLECTION_COPY } from "@/lib/collections";
 import { LogoMark } from "@/components/logo-mark";
 import { EmptyState } from "@/components/empty-state";
@@ -70,7 +71,7 @@ export default async function JournalIndexPage() {
               </h2>
               {featured.excerpt && (
                 <p className="mt-3 line-clamp-3 font-sans text-base text-espresso/60">
-                  {featured.excerpt}
+                  {plainText(featured.excerpt)}
                 </p>
               )}
               <span className="mt-5 font-sans text-sm font-semibold text-terracotta">
@@ -97,7 +98,7 @@ export default async function JournalIndexPage() {
                     </h3>
                     {entry.excerpt && (
                       <p className="mt-2 line-clamp-2 flex-1 font-sans text-sm text-espresso/60">
-                        {entry.excerpt}
+                        {plainText(entry.excerpt)}
                       </p>
                     )}
                     <span className="mt-3 font-sans text-sm font-semibold text-terracotta">

@@ -21,3 +21,11 @@ export function slugify(input: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)+/g, "");
 }
+
+/** Strips markdown emphasis, code and links from text shown outside the article body. */
+export function plainText(input: string): string {
+  return input
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[*`]+/g, "")
+    .trim();
+}
