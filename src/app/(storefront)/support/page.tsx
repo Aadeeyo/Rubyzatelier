@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BUSINESS_PHONE_DISPLAY, STORE_ADDRESS, STORE_OPENING_LABEL, isStoreOpen } from "@/lib/site";
+import { BUSINESS_PHONE_DISPLAY, STORE_OPENING_LABEL, isStoreOpen } from "@/lib/site";
 
 export const revalidate = 3600;
 
@@ -13,8 +13,8 @@ const getFaqs = () => [
   {
     question: "Do you have a physical store?",
     answer: isStoreOpen()
-      ? `Yes. You can find us at ${STORE_ADDRESS}. Message us on WhatsApp (${BUSINESS_PHONE_DISPLAY}) for directions before you visit.`
-      : `Our store at ${STORE_ADDRESS} opens on ${STORE_OPENING_LABEL}. Until then, message us on WhatsApp (${BUSINESS_PHONE_DISPLAY}).`,
+      ? `Yes. Our store is near Maradox Supermarket in Oriokuta, Ogijo. Message us on WhatsApp (${BUSINESS_PHONE_DISPLAY}) for directions before you visit.`
+      : `Our store, near Maradox Supermarket in Oriokuta, Ogijo, opens on ${STORE_OPENING_LABEL}. Until then, message us on WhatsApp (${BUSINESS_PHONE_DISPLAY}).`,
   },
   {
     question: "Do you offer pickup?",

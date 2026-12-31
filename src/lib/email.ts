@@ -178,7 +178,7 @@ export async function sendReadyForPickupEmail(params: {
   const bodyHtml = `
     <p style="margin:0 0 4px;color:#b56b45;text-transform:uppercase;letter-spacing:0.15em;font-size:12px;">Order #${orderRef} is ready for pickup</p>
     <p>Hi ${firstName(params.customerName)},</p>
-    <p>Your order is ready to collect at <strong>Oriokuta, Ogijo</strong>.</p>
+    <p>Your order is ready to collect at <strong>our store near Maradox Supermarket, Oriokuta, Ogijo</strong>.</p>
     <p style="margin-top:20px;">Items in this order:</p>
     <ul>${itemsList}</ul>
   `;
