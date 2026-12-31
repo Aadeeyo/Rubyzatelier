@@ -7,7 +7,11 @@ import {
   STORE_ADDRESS,
   TIKTOK_HANDLE,
   WHATSAPP_URL,
+  STORE_OPENING_LABEL,
+  isStoreOpen,
 } from "@/lib/site";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Store Address, Hours and WhatsApp in Ogijo",
@@ -72,8 +76,9 @@ export default function ContactPage() {
         <h2 className="font-display text-2xl text-espresso">Visit the Store</h2>
         <p className="mt-4 font-sans text-lg text-espresso/70">{STORE_ADDRESS}</p>
         <p className="mt-1 font-sans text-base text-espresso/60">
-          Order pickup is available here too. Message us on WhatsApp for
-          directions before you visit.
+          {isStoreOpen()
+            ? "Order pickup is available here too. Message us on WhatsApp for directions before you visit."
+            : `We open on ${STORE_OPENING_LABEL}. Message us on WhatsApp to order or ask questions before then.`}
         </p>
       </section>
 

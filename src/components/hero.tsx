@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 
-export function Hero() {
+export function Hero({ eyebrow }: { eyebrow: string }) {
   return (
     <section className="relative flex min-h-[85vh] flex-col items-center justify-center overflow-hidden bg-charcoal px-5 pt-10 text-center">
       <div className="pointer-events-none absolute inset-0 bg-deep-espresso/60">
@@ -18,7 +18,7 @@ export function Hero() {
         transition={{ duration: 0.7 }}
         className="relative mb-4 font-sans text-sm uppercase tracking-[0.25em] text-cream/80"
       >
-        Women&apos;s clothing store in Ogijo
+        {eyebrow}
       </motion.p>
 
       <motion.h1

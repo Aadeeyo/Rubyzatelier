@@ -127,7 +127,10 @@ export async function updateProductCore(
     return { ok: false as const, error: friendlyActionError(parsed.error, "Invalid product details.") };
   }
   const data = parsed.data;
-  const slug = slugify(data.slug || data.name);
+  // Renaming a product keeps its address, so links already shared still work.
+  const current = await prisma.product.findUnique({ where: { id }, select: { slug: true } });
+  if (!current) return { ok: false as const, error: "Product not found." };
+  const slug = data.slug ? slugify(data.slug) : current.slug;
 
   const existing = await prisma.product.findUnique({ where: { slug } });
   if (existing && existing.id !== id) {

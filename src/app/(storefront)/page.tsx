@@ -9,13 +9,22 @@ import { BrandValues } from "@/components/brand-values";
 import { JournalPreview } from "@/components/journal-preview";
 import { NewsletterSignup } from "@/components/newsletter-signup";
 import { EmptyState } from "@/components/empty-state";
+import { isStoreOpen, STORE_OPENING_LABEL } from "@/lib/site";
+
+export const revalidate = 3600;
 
 export default async function HomePage() {
   const featured = await getFeaturedProducts(8);
 
   return (
     <div className="flex flex-col">
-      <Hero />
+      <Hero
+        eyebrow={
+          isStoreOpen()
+            ? "Women's clothing store in Ogijo"
+            : `Opening in Ogijo, ${STORE_OPENING_LABEL}`
+        }
+      />
       <OurStoryExcerpt />
       <CollectionTiles />
 

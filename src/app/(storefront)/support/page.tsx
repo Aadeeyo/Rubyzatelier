@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { BUSINESS_PHONE_DISPLAY, STORE_ADDRESS } from "@/lib/site";
+import { BUSINESS_PHONE_DISPLAY, STORE_ADDRESS, STORE_OPENING_LABEL, isStoreOpen } from "@/lib/site";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Support",
@@ -7,10 +9,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/support" },
 };
 
-const FAQS = [
+const getFaqs = () => [
   {
     question: "Do you have a physical store?",
-    answer: `Yes. You can find us at ${STORE_ADDRESS}. Message us on WhatsApp (${BUSINESS_PHONE_DISPLAY}) for directions before you visit.`,
+    answer: isStoreOpen()
+      ? `Yes. You can find us at ${STORE_ADDRESS}. Message us on WhatsApp (${BUSINESS_PHONE_DISPLAY}) for directions before you visit.`
+      : `Our store at ${STORE_ADDRESS} opens on ${STORE_OPENING_LABEL}. Until then, message us on WhatsApp (${BUSINESS_PHONE_DISPLAY}).`,
   },
   {
     question: "Do you offer pickup?",
@@ -44,7 +48,7 @@ export default function SupportPage() {
       <section className="mt-12">
         <h2 className="font-display text-2xl text-espresso">FAQ</h2>
         <div className="mt-6 flex flex-col divide-y divide-cocoa/15">
-          {FAQS.map((faq) => (
+          {getFaqs().map((faq) => (
             <div key={faq.question} className="py-5">
               <p className="font-display text-lg text-espresso">{faq.question}</p>
               <p className="mt-2 font-sans text-base text-espresso/70">{faq.answer}</p>
