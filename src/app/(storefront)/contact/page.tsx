@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { MessageCircle, Mail } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { InstagramIcon, TikTokIcon } from "@/components/icons";
 import {
   BUSINESS_PHONE_DISPLAY,
-  CONTACT_EMAIL,
   INSTAGRAM_HANDLE,
   STORE_ADDRESS,
   TIKTOK_HANDLE,
@@ -35,7 +34,7 @@ export default function ContactPage() {
 
       <section className="mt-12">
         <h2 className="font-display text-2xl text-espresso">Contact Channels</h2>
-        <div className="mt-6 grid grid-cols-2 gap-4">
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
           <a
             href={WHATSAPP_URL}
             target="_blank"
@@ -46,28 +45,16 @@ export default function ContactPage() {
             <p className="font-display text-lg text-espresso">WhatsApp</p>
             <p className="font-sans text-sm text-espresso/60">{BUSINESS_PHONE_DISPLAY}</p>
           </a>
-          {CONTACT_EMAIL && (
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="flex flex-col items-center gap-2 rounded-xl bg-cream p-6 text-center transition-colors hover:bg-sand/40"
-            >
-              <Mail className="text-terracotta" size={28} />
-              <p className="font-display text-lg text-espresso">Email</p>
-              <p className="font-sans text-sm text-espresso/60">{CONTACT_EMAIL}</p>
-            </a>
-          )}
-          {INSTAGRAM_HANDLE && (
-            <a
-              href={`https://www.instagram.com/${INSTAGRAM_HANDLE}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col items-center gap-2 rounded-xl bg-cream p-6 text-center transition-colors hover:bg-sand/40"
-            >
-              <InstagramIcon className="text-terracotta" size={28} />
-              <p className="font-display text-lg text-espresso">Instagram</p>
-              <p className="font-sans text-sm text-espresso/60">@{INSTAGRAM_HANDLE}</p>
-            </a>
-          )}
+          <a
+            href={`https://www.instagram.com/${INSTAGRAM_HANDLE}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center gap-2 rounded-xl bg-cream p-6 text-center transition-colors hover:bg-sand/40"
+          >
+            <InstagramIcon className="text-terracotta" size={28} />
+            <p className="font-display text-lg text-espresso">Instagram</p>
+            <p className="font-sans text-sm text-espresso/60">@{INSTAGRAM_HANDLE}</p>
+          </a>
           <a
             href={`https://www.tiktok.com/@${TIKTOK_HANDLE}`}
             target="_blank"

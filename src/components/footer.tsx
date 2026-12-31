@@ -20,17 +20,15 @@ export function Footer() {
             dates, and celebration.
           </p>
           <div className="mt-1 flex items-center gap-4">
-            {INSTAGRAM_HANDLE && (
-              <a
-                href={`https://www.instagram.com/${INSTAGRAM_HANDLE}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Instagram @${INSTAGRAM_HANDLE}`}
-                className="text-espresso/60 transition-colors hover:text-terracotta"
-              >
-                <InstagramIcon size={20} />
-              </a>
-            )}
+            <a
+              href={`https://www.instagram.com/${INSTAGRAM_HANDLE}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram @${INSTAGRAM_HANDLE}`}
+              className="text-espresso/60 transition-colors hover:text-terracotta"
+            >
+              <InstagramIcon size={20} />
+            </a>
             <a
               href={`https://www.tiktok.com/@${TIKTOK_HANDLE}`}
               target="_blank"

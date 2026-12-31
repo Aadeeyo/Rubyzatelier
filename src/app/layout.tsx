@@ -70,7 +70,7 @@ const localBusinessJsonLd = {
   },
   sameAs: [
     `https://www.tiktok.com/@${TIKTOK_HANDLE}`,
-    ...(INSTAGRAM_HANDLE ? [`https://www.instagram.com/${INSTAGRAM_HANDLE}`] : []),
+    `https://www.instagram.com/${INSTAGRAM_HANDLE}`,
   ],
   areaServed: SERVICE_AREAS,
   priceRange: "₦₦",

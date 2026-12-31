@@ -27,10 +27,7 @@ export const WHATSAPP_URL = `https://wa.me/${BUSINESS_PHONE.replace(/[^0-9]/g, "
 // The live TikTok handle really does end without the final "r".
 export const TIKTOK_HANDLE = "shoprubyzatelie";
 
-// Left null until confirmed: anything null here is hidden across the site, so
-// customers never see a dead link or an inbox nobody receives.
-export const INSTAGRAM_HANDLE: string | null = null;
-export const CONTACT_EMAIL: string | null = null;
+export const INSTAGRAM_HANDLE = "shoprubyzatelier";
 
 // Bank transfer details shown to customers at checkout. Orders are confirmed
 // manually by admin once payment is received - there's no payment gateway.

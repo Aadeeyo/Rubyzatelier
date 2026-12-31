@@ -1,7 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 import { formatNaira } from "@/lib/utils";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, WHATSAPP_URL } from "@/lib/site";
 
 const FROM_ADDRESS = process.env.RESEND_FROM_EMAIL ?? "Rubyzatelier <onboarding@resend.dev>";
 
@@ -222,7 +222,7 @@ export async function sendCheckInEmail(params: {
     <p>It's been a little while since your last visit, and we wanted to
     check in. New pieces have joined the Edits since you were last here.</p>
     <p>If there's ever anything we can help with — sizing, an old order,
-    anything at all — just reply to this email.</p>
+    anything at all — <a href="${WHATSAPP_URL}" style="color:#b56b45;">message us on WhatsApp</a>.</p>
     <p style="margin-top:24px;">${button(`${SITE_URL}/shop`, "See What's New")}</p>
   `;
 
