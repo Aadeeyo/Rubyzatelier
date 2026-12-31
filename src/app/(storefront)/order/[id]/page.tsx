@@ -81,7 +81,7 @@ export default async function OrderConfirmationPage({
         </h2>
         <p className="mt-2 font-sans text-sm text-espresso/60">
           {order.deliveryMethod === "PICKUP"
-            ? "Your order will be ready for pickup at Oriokuta, Ogijo, immediately after we confirm your payment. We'll email you when it's ready."
+            ? "Your order will be ready for pickup near Maradox Supermarket, Oriokuta, Ogijo, immediately after we confirm your payment. We'll email you when it's ready."
             : "We'll arrange delivery once your payment is confirmed and email you the delivery cost and courier details. The delivery fee is paid directly to the delivery partner on arrival — it's not part of the amount above."}
         </p>
       </div>

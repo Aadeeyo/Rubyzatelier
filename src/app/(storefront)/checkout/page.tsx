@@ -205,7 +205,7 @@ export default function CheckoutPage() {
           </>
         ) : (
           <div className="rounded-lg bg-cream p-4 font-sans text-base text-espresso/70">
-            Pick up your order at <span className="font-semibold text-espresso">Oriokuta, Ogijo</span>,
+            Pick up your order at <span className="font-semibold text-espresso">our store near Maradox Supermarket, Oriokuta, Ogijo</span>,
             available immediately after payment is confirmed.
           </div>
         )}
