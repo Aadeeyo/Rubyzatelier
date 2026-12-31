@@ -15,12 +15,12 @@ export async function loginAdmin(
     return { error: "Invalid email or password." };
   }
 
-  await createAdminSession({
-    sub: admin.id,
-    email: admin.email,
-    name: admin.name,
-    role: admin.role,
-  });
+  try {
+    await createAdminSession(admin);
+  } catch (err) {
+    console.error("[admin] Could not create session:", err);
+    return { error: "Sign-in isn't set up: add SESSION_SECRET to the site's environment variables." };
+  }
 
   redirect("/admin");
 }

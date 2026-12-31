@@ -1,6 +1,8 @@
+import { requireAdminPage } from "@/lib/auth";
 import { ProductForm } from "@/components/admin/product-form";
 
-export default function NewProductPage() {
+export default async function NewProductPage() {
+  await requireAdminPage();
   return (
     <div>
       <h1 className="font-display text-3xl text-espresso">New Product</h1>

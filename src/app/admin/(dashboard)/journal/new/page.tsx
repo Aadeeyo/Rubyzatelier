@@ -1,6 +1,8 @@
+import { requireAdminPage } from "@/lib/auth";
 import { JournalForm } from "@/components/admin/journal-form";
 
-export default function NewJournalEntryPage() {
+export default async function NewJournalEntryPage() {
+  await requireAdminPage();
   return (
     <div>
       <h1 className="font-display text-3xl text-espresso">New Article</h1>

@@ -1,8 +1,10 @@
+import { requireAdminPage } from "@/lib/auth";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { InventoryRow } from "@/components/admin/inventory-row";
 
 export default async function AdminInventoryPage() {
+  await requireAdminPage();
   const inventory = await prisma.inventory.findMany({
     include: { variant: { include: { product: true } } },
     orderBy: { variant: { product: { name: "asc" } } },

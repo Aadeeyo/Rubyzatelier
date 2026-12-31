@@ -47,26 +47,42 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
   }
   const data = parsed.data;
 
+  // Merge repeated variants so each one is checked and charged once.
+  const quantities = new Map<string, number>();
+  for (const line of data.lines) {
+    quantities.set(line.variantId, (quantities.get(line.variantId) ?? 0) + line.quantity);
+  }
+  const shownPrices = new Map(data.lines.map((l) => [l.variantId, l.unitPrice]));
+
   try {
     const order = await prisma.$transaction(async (tx) => {
-      const inventories = await Promise.all(
-        data.lines.map((line) =>
-          tx.inventory.findUnique({
-            where: { variantId: line.variantId },
-            include: { variant: { select: { productId: true } } },
-          }),
-        ),
-      );
+      const variants = await tx.productVariant.findMany({
+        where: { id: { in: [...quantities.keys()] } },
+        include: { product: true },
+      });
+      if (
+        variants.length !== quantities.size ||
+        variants.some((v) => v.product.status !== "AVAILABLE")
+      ) {
+        throw new Error("An item in your cart is no longer available. Please review your cart.");
+      }
 
-      for (const [i, inventory] of inventories.entries()) {
-        if (!inventory || inventory.quantity < data.lines[i].quantity) {
+      // Prices always come from the database. The browser's copy is only used
+      // to spot a price that changed since the item was added to the cart.
+      const lines = variants.map((v) => ({
+        variantId: v.id,
+        quantity: quantities.get(v.id)!,
+        unitPrice: v.priceOverride ?? v.product.basePrice,
+      }));
+      for (const [i, line] of lines.entries()) {
+        if (shownPrices.get(line.variantId) !== line.unitPrice) {
           throw new Error(
-            `Not enough stock for one of the items in your cart. Please review your cart.`,
+            `The price of ${variants[i].product.name} has changed. Please remove it from your cart and add it again.`,
           );
         }
       }
 
-      const subtotal = data.lines.reduce(
+      const subtotal = lines.reduce(
         (sum, l) => sum + l.unitPrice * l.quantity,
         0,
       );
@@ -118,7 +134,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
           status: "PENDING_PAYMENT",
           paymentMethod: "bank_transfer",
           items: {
-            create: data.lines.map((l) => ({
+            create: lines.map((l) => ({
               variantId: l.variantId,
               quantity: l.quantity,
               unitPrice: l.unitPrice,
@@ -127,13 +143,19 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
         },
       });
 
-      const affectedProductIds = new Set(inventories.map((i) => i!.variant.productId));
+      const affectedProductIds = new Set(variants.map((v) => v.productId));
 
-      for (const line of data.lines) {
-        await tx.inventory.update({
-          where: { variantId: line.variantId },
+      // Check and reserve in one step, so two shoppers can't both buy the last piece.
+      for (const line of lines) {
+        const reserved = await tx.inventory.updateMany({
+          where: { variantId: line.variantId, quantity: { gte: line.quantity } },
           data: { quantity: { decrement: line.quantity } },
         });
+        if (reserved.count === 0) {
+          throw new Error(
+            "Not enough stock for one of the items in your cart. Please review your cart.",
+          );
+        }
       }
 
       for (const productId of affectedProductIds) {

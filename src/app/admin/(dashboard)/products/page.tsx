@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/auth";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { formatNaira } from "@/lib/utils";
@@ -11,6 +12,7 @@ const STATUS_STYLES: Record<string, string> = {
 };
 
 export default async function AdminProductsPage() {
+  await requireAdminPage();
   const products = await prisma.product.findMany({
     include: { variants: { include: { inventory: true } } },
     orderBy: { createdAt: "desc" },

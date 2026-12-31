@@ -1,7 +1,9 @@
+import { requireAdminPage } from "@/lib/auth";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
 export default async function AdminReviewsPage() {
+  await requireAdminPage();
   const reviews = await prisma.review.findMany({
     orderBy: { createdAt: "desc" },
     include: { order: true },

@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { ReceiveStockRow } from "@/components/admin/receive-stock-row";
@@ -16,6 +17,7 @@ export default async function PurchaseOrderDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdminPage();
   const { id } = await params;
   const po = await prisma.purchaseOrder.findUnique({
     where: { id },

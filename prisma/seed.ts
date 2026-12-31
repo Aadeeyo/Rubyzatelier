@@ -5,7 +5,11 @@ import { prisma } from "../src/lib/prisma";
 const hashPassword = (password: string) => bcrypt.hash(password, 10);
 
 async function main() {
-  const adminEmail = "admin@rubyzatelier.com";
+  const adminEmail = process.env.SEED_ADMIN_EMAIL;
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (!adminEmail || !adminPassword || adminPassword.length < 12) {
+    throw new Error("Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (12+ characters) before seeding.");
+  }
   const existingAdmin = await prisma.adminUser.findUnique({ where: { email: adminEmail } });
   if (!existingAdmin) {
     await prisma.adminUser.create({
@@ -13,11 +17,10 @@ async function main() {
         email: adminEmail,
         name: "Ruby",
         role: "OWNER",
-        // Change this immediately after first login in any real deployment.
-        passwordHash: await hashPassword("ChangeMe123!"),
+        passwordHash: await hashPassword(adminPassword),
       },
     });
-    console.log(`Created admin user: ${adminEmail} / ChangeMe123!`);
+    console.log(`Created admin user: ${adminEmail}`);
   }
 
   let supplier = await prisma.supplier.findFirst({ where: { name: "Abeokuta Dye Works" } });

@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/auth";
 import Link from "next/link";
 import { formatNaira } from "@/lib/utils";
 import { getOrderSummary, getTopSellingProducts } from "@/lib/analytics";
@@ -21,6 +22,7 @@ export default async function AdminAnalyticsPage({
 }: {
   searchParams: Promise<{ range?: string }>;
 }) {
+  await requireAdminPage();
   const { range: rangeParam } = await searchParams;
   const range: RangeOption = RANGE_OPTIONS.includes(rangeParam as RangeOption)
     ? (rangeParam as RangeOption)

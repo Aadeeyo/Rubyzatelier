@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { formatNaira } from "@/lib/utils";
@@ -10,6 +11,7 @@ export default async function AdminOrderDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdminPage();
   const { id } = await params;
   const order = await prisma.order.findUnique({
     where: { id },

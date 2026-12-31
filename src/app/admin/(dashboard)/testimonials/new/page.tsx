@@ -1,6 +1,8 @@
+import { requireAdminPage } from "@/lib/auth";
 import { TestimonialForm } from "@/components/admin/testimonial-form";
 
-export default function NewTestimonialPage() {
+export default async function NewTestimonialPage() {
+  await requireAdminPage();
   return (
     <div>
       <h1 className="font-display text-3xl text-espresso">New Testimonial</h1>

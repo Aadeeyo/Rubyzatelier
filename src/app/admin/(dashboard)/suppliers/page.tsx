@@ -1,7 +1,9 @@
+import { requireAdminPage } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { NewSupplierForm } from "@/components/admin/new-supplier-form";
 
 export default async function SuppliersPage() {
+  await requireAdminPage();
   const suppliers = await prisma.supplier.findMany({
     orderBy: { createdAt: "desc" },
   });

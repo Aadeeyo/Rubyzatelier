@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Cormorant_Garamond, Tangerine } from "next/font/google";
 import "./globals.css";
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SERVICE_AREAS, TAGLINE } from "@/lib/site";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SERVICE_AREAS, TAGLINE, BUSINESS_ADDRESS, BUSINESS_PHONE, TIKTOK_HANDLE, INSTAGRAM_HANDLE } from "@/lib/site";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -63,14 +63,15 @@ const localBusinessJsonLd = {
   name: SITE_NAME,
   description: SITE_DESCRIPTION,
   url: SITE_URL,
-  telephone: "+2349060229398",
+  telephone: BUSINESS_PHONE,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Ogijo",
-    addressLocality: "Ogijo",
-    addressRegion: "Ogun State",
-    addressCountry: "NG",
+    ...BUSINESS_ADDRESS,
   },
+  sameAs: [
+    `https://www.tiktok.com/@${TIKTOK_HANDLE}`,
+    `https://www.instagram.com/${INSTAGRAM_HANDLE}`,
+  ],
   areaServed: SERVICE_AREAS,
   priceRange: "₦₦",
 };

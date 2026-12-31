@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { MessageCircle, Mail } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { InstagramIcon, TikTokIcon } from "@/components/icons";
-import { BUSINESS_PHONE } from "@/lib/site";
+import {
+  BUSINESS_PHONE_DISPLAY,
+  INSTAGRAM_HANDLE,
+  STORE_ADDRESS,
+  TIKTOK_HANDLE,
+  WHATSAPP_URL,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: "Get in touch with Rubyzatelier — sizing, delivery, pickup, and order questions.",
   alternates: { canonical: "/contact" },
 };
-
-// TODO: swap this for the founder's real contact email once available -
-// BUSINESS_PHONE and the social handles below are confirmed real values.
-const CONTACT_EMAIL = "hello@rubyzatelier.com";
-const SOCIAL_HANDLE = "@shoprubzatelier";
 
 const HOURS = [
   { day: "Monday–Friday", hours: "9:00 AM–6:00 PM" },
@@ -21,8 +22,6 @@ const HOURS = [
 ];
 
 export default function ContactPage() {
-  const whatsappNumber = BUSINESS_PHONE.replace(/[^0-9]/g, "");
-
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8">
       <h1 className="font-display text-4xl text-espresso sm:text-5xl">
@@ -35,46 +34,47 @@ export default function ContactPage() {
 
       <section className="mt-12">
         <h2 className="font-display text-2xl text-espresso">Contact Channels</h2>
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
           <a
-            href={`https://wa.me/${whatsappNumber}`}
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center gap-2 rounded-xl bg-cream p-6 text-center transition-colors hover:bg-sand/40"
           >
             <MessageCircle className="text-terracotta" size={28} />
             <p className="font-display text-lg text-espresso">WhatsApp</p>
-            <p className="font-sans text-sm text-espresso/60">{BUSINESS_PHONE}</p>
+            <p className="font-sans text-sm text-espresso/60">{BUSINESS_PHONE_DISPLAY}</p>
           </a>
           <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="flex flex-col items-center gap-2 rounded-xl bg-cream p-6 text-center transition-colors hover:bg-sand/40"
-          >
-            <Mail className="text-terracotta" size={28} />
-            <p className="font-display text-lg text-espresso">Email</p>
-            <p className="font-sans text-sm text-espresso/60">{CONTACT_EMAIL}</p>
-          </a>
-          <a
-            href="https://instagram.com/shoprubzatelier"
+            href={`https://www.instagram.com/${INSTAGRAM_HANDLE}`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center gap-2 rounded-xl bg-cream p-6 text-center transition-colors hover:bg-sand/40"
           >
             <InstagramIcon className="text-terracotta" size={28} />
             <p className="font-display text-lg text-espresso">Instagram</p>
-            <p className="font-sans text-sm text-espresso/60">{SOCIAL_HANDLE}</p>
+            <p className="font-sans text-sm text-espresso/60">@{INSTAGRAM_HANDLE}</p>
           </a>
           <a
-            href="https://www.tiktok.com/@shoprubzatelier"
+            href={`https://www.tiktok.com/@${TIKTOK_HANDLE}`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center gap-2 rounded-xl bg-cream p-6 text-center transition-colors hover:bg-sand/40"
           >
             <TikTokIcon className="text-terracotta" size={28} />
             <p className="font-display text-lg text-espresso">TikTok</p>
-            <p className="font-sans text-sm text-espresso/60">{SOCIAL_HANDLE}</p>
+            <p className="font-sans text-sm text-espresso/60">@{TIKTOK_HANDLE}</p>
           </a>
         </div>
+      </section>
+
+      <section className="mt-16">
+        <h2 className="font-display text-2xl text-espresso">Visit the Store</h2>
+        <p className="mt-4 font-sans text-lg text-espresso/70">{STORE_ADDRESS}</p>
+        <p className="mt-1 font-sans text-base text-espresso/60">
+          Order pickup is available here too. Message us on WhatsApp for
+          directions before you visit.
+        </p>
       </section>
 
       <section className="mt-16">

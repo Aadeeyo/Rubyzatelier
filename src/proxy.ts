@@ -1,10 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { jwtVerify } from "jose";
+import { getSessionSecret } from "@/lib/session-secret";
 
 const SESSION_COOKIE = "rz_admin_session";
-const secret = new TextEncoder().encode(
-  process.env.SESSION_SECRET ?? "dev-only-insecure-secret",
-);
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -19,7 +17,7 @@ export async function proxy(request: NextRequest) {
   }
 
   try {
-    await jwtVerify(token, secret);
+    await jwtVerify(token, getSessionSecret());
     return NextResponse.next();
   } catch {
     return NextResponse.redirect(new URL("/admin/login", request.url));

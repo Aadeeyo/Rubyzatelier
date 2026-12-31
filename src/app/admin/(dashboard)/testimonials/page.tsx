@@ -1,7 +1,9 @@
+import { requireAdminPage } from "@/lib/auth";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
 export default async function AdminTestimonialsPage() {
+  await requireAdminPage();
   const testimonials = await prisma.testimonial.findMany({
     orderBy: { createdAt: "desc" },
   });

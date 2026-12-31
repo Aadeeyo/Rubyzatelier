@@ -7,6 +7,8 @@ import { requireAdminSession } from "@/lib/auth";
 import { friendlyActionError } from "@/lib/errors";
 import { revalidateStorefront } from "@/lib/revalidate";
 import { sendDispatchEmail, sendPaymentConfirmedEmail, sendReadyForPickupEmail } from "@/lib/email";
+import { nextStatusAfterStockChange } from "@/lib/product-status";
+import { productTotalStock } from "@/lib/stock";
 import { handleNewPurchase } from "@/lib/customer-lifecycle";
 
 const statuses = [
@@ -38,6 +40,7 @@ export async function updateOrderStatus(input: z.infer<typeof schema>) {
     include: {
       items: { include: { variant: { include: { product: true } } } },
       address: true,
+      customer: true,
     },
   });
   if (!order) return { ok: false as const, error: "Order not found." };
@@ -67,6 +70,18 @@ export async function updateOrderStatus(input: z.infer<typeof schema>) {
             data: { quantity: { increment: item.quantity } },
           });
         }
+
+        // Selling the last piece archives a product, so returning stock has to bring it back.
+        for (const productId of new Set(order.items.map((i) => i.variant.productId))) {
+          const product = await tx.product.findUniqueOrThrow({
+            where: { id: productId },
+            include: { variants: { include: { inventory: true } } },
+          });
+          const nextStatus = nextStatusAfterStockChange(product.status, productTotalStock(product));
+          if (nextStatus) {
+            await tx.product.update({ where: { id: productId }, data: { status: nextStatus } });
+          }
+        }
       }
     });
 
@@ -74,7 +89,7 @@ export async function updateOrderStatus(input: z.infer<typeof schema>) {
     if (isNewlyPaid && order.guestEmail) {
       emailResult = await sendPaymentConfirmedEmail({
         to: order.guestEmail,
-        customerName: order.address?.fullName ?? "there",
+        customerName: order.address?.fullName ?? order.customer?.name ?? "there",
         orderId: order.id,
         items: order.items.map((i) => ({
           name: i.variant.product.name,
@@ -122,6 +137,7 @@ export async function dispatchOrder(input: z.infer<typeof dispatchSchema>) {
     include: {
       items: { include: { variant: { include: { product: true } } } },
       address: true,
+      customer: true,
     },
   });
   if (!order) return { ok: false as const, error: "Order not found." };
@@ -147,7 +163,7 @@ export async function dispatchOrder(input: z.infer<typeof dispatchSchema>) {
     if (order.guestEmail) {
       emailResult = await sendDispatchEmail({
         to: order.guestEmail,
-        customerName: order.address?.fullName ?? "there",
+        customerName: order.address?.fullName ?? order.customer?.name ?? "there",
         orderId: order.id,
         items: order.items.map((i) => ({
           name: i.variant.product.name,
@@ -181,7 +197,7 @@ export async function markReadyForPickup(orderId: string) {
 
   const order = await prisma.order.findUnique({
     where: { id: orderId },
-    include: { items: { include: { variant: { include: { product: true } } } }, address: true },
+    include: { items: { include: { variant: { include: { product: true } } } }, address: true, customer: true },
   });
   if (!order) return { ok: false as const, error: "Order not found." };
 
@@ -196,7 +212,7 @@ export async function markReadyForPickup(orderId: string) {
     if (order.guestEmail) {
       emailResult = await sendReadyForPickupEmail({
         to: order.guestEmail,
-        customerName: order.address?.fullName ?? "there",
+        customerName: order.address?.fullName ?? order.customer?.name ?? "there",
         orderId: order.id,
         items: order.items.map((i) => ({
           name: i.variant.product.name,

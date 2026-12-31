@@ -1,14 +1,15 @@
 import "server-only";
+import { createHash } from "node:crypto";
+import { cache } from "react";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { getSessionSecret } from "@/lib/session-secret";
 import type { AdminRole } from "@/generated/prisma/enums";
 
 const SESSION_COOKIE = "rz_admin_session";
-const secret = new TextEncoder().encode(
-  process.env.SESSION_SECRET ?? "dev-only-insecure-secret",
-);
 
 export interface AdminSessionPayload {
   sub: string;
@@ -28,12 +29,30 @@ export async function verifyPassword(
   return bcrypt.compare(password, hash);
 }
 
-export async function createAdminSession(payload: AdminSessionPayload) {
-  const token = await new SignJWT({ ...payload })
+// Ties each session to the password it was opened with, so changing the
+// password signs out every other device.
+function passwordVersion(passwordHash: string): string {
+  return createHash("sha256").update(passwordHash).digest("hex").slice(0, 32);
+}
+
+export async function createAdminSession(admin: {
+  id: string;
+  email: string;
+  name: string;
+  role: AdminRole;
+  passwordHash: string;
+}) {
+  const token = await new SignJWT({
+    sub: admin.id,
+    email: admin.email,
+    name: admin.name,
+    role: admin.role,
+    pv: passwordVersion(admin.passwordHash),
+  })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(secret);
+    .sign(getSessionSecret());
 
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE, token, {
@@ -50,17 +69,29 @@ export async function clearAdminSession() {
   cookieStore.delete(SESSION_COOKIE);
 }
 
-export async function getAdminSession(): Promise<AdminSessionPayload | null> {
+export const getAdminSession = cache(async (): Promise<AdminSessionPayload | null> => {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;
   if (!token) return null;
 
+  let payload;
   try {
-    const { payload } = await jwtVerify(token, secret);
-    return payload as unknown as AdminSessionPayload;
+    ({ payload } = await jwtVerify(token, getSessionSecret()));
   } catch {
     return null;
   }
+  if (!payload.sub) return null;
+
+  const admin = await prisma.adminUser.findUnique({ where: { id: payload.sub } });
+  if (!admin || payload.pv !== passwordVersion(admin.passwordHash)) return null;
+  return { sub: admin.id, email: admin.email, name: admin.name, role: admin.role };
+});
+
+/** For admin pages. Layouts don't re-run on every navigation, so each page checks too. */
+export async function requireAdminPage(): Promise<AdminSessionPayload> {
+  const session = await getAdminSession();
+  if (!session) redirect("/admin/login");
+  return session;
 }
 
 export async function requireAdminSession(): Promise<AdminSessionPayload> {
