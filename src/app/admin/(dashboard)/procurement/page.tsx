@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/auth";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
@@ -10,6 +11,7 @@ const STATUS_COLORS: Record<string, string> = {
 };
 
 export default async function ProcurementPage() {
+  await requireAdminPage();
   const orders = await prisma.purchaseOrder.findMany({
     include: { supplier: true, items: true },
     orderBy: { createdAt: "desc" },

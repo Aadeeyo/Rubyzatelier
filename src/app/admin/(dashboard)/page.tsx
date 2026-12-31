@@ -1,8 +1,10 @@
+import { requireAdminPage } from "@/lib/auth";
 import Link from "next/link";
 import { getDashboardStats } from "@/lib/admin-data";
 import { formatNaira } from "@/lib/utils";
 
 export default async function AdminDashboardPage() {
+  await requireAdminPage();
   const stats = await getDashboardStats();
 
   return (

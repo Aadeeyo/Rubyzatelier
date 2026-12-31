@@ -1,7 +1,9 @@
+import { requireAdminPage } from "@/lib/auth";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
 export default async function AdminJournalPage() {
+  await requireAdminPage();
   const entries = await prisma.journal.findMany({
     orderBy: { createdAt: "desc" },
   });

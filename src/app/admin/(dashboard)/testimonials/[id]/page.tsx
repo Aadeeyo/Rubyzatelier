@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { TestimonialForm } from "@/components/admin/testimonial-form";
@@ -7,6 +8,7 @@ export default async function EditTestimonialPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdminPage();
   const { id } = await params;
   const testimonial = await prisma.testimonial.findUnique({ where: { id } });
   if (!testimonial) notFound();

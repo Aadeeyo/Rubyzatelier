@@ -1,7 +1,9 @@
+import { requireAdminPage } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { PurchaseOrderForm } from "@/components/admin/purchase-order-form";
 
 export default async function NewPurchaseOrderPage() {
+  await requireAdminPage();
   const [suppliers, variants] = await Promise.all([
     prisma.supplier.findMany({ orderBy: { name: "asc" } }),
     prisma.productVariant.findMany({ include: { product: true }, orderBy: { sku: "asc" } }),
