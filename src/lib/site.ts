@@ -12,14 +12,14 @@ export const HOME_TITLE = `Women's Clothing Store in Ogijo | ${SITE_NAME}`;
 export const SERVICE_AREAS = ["Ogijo", "Itaoluwo", "Lukosi"];
 
 export const BUSINESS_ADDRESS = {
-  streetAddress: "Near Maradox Supermarket, Oriokuta",
+  streetAddress: "Oriokuta",
   addressLocality: "Ogijo",
   addressRegion: "Ogun State",
   postalCode: "121101",
   addressCountry: "NG",
 };
 
-export const STORE_ADDRESS = "Near Maradox Supermarket, Oriokuta, Ogijo 121101, Ogun State";
+export const STORE_ADDRESS = "Oriokuta, Ogijo 121101, Ogun State";
 
 // Doors open Monday 4 January 2027, 9am Lagos time. Pages that mention the
 // store switch from "opening" to "open" by themselves within an hour of this.

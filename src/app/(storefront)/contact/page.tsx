@@ -75,6 +75,7 @@ export default function ContactPage() {
       <section className="mt-16">
         <h2 className="font-display text-2xl text-espresso">Visit the Store</h2>
         <p className="mt-4 font-sans text-lg text-espresso/70">{STORE_ADDRESS}</p>
+        <p className="mt-1 font-sans text-espresso/70">Look for us near Maradox Supermarket.</p>
         <p className="mt-1 font-sans text-base text-espresso/60">
           {isStoreOpen()
             ? "Order pickup is available here too. Message us on WhatsApp for directions before you visit."
