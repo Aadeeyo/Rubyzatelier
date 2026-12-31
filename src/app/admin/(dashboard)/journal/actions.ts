@@ -92,7 +92,11 @@ export async function updateJournalEntry(id: string, input: JournalInput) {
     return { ok: false as const, error: friendlyActionError(parsed.error, "Invalid journal details.") };
   }
   const data = parsed.data;
-  const slug = slugify(data.slug || data.title);
+  // Editing a title must not change the address: that would break shared links
+  // and lose the post's place in search results.
+  const current = await prisma.journal.findUnique({ where: { id } });
+  if (!current) return { ok: false as const, error: "Article not found." };
+  const slug = data.slug ? slugify(data.slug) : current.slug;
 
   const existing = await prisma.journal.findUnique({ where: { slug } });
   if (existing && existing.id !== id) {
@@ -100,7 +104,6 @@ export async function updateJournalEntry(id: string, input: JournalInput) {
   }
 
   try {
-    const current = await prisma.journal.findUniqueOrThrow({ where: { id } });
     await prisma.journal.update({
       where: { id },
       data: {

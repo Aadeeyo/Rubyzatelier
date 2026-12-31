@@ -21,6 +21,15 @@ export const BUSINESS_ADDRESS = {
 
 export const STORE_ADDRESS = "Oriokuta, Ogijo 121101, Ogun State";
 
+// Doors open Monday 4 January 2027, 9am Lagos time. Pages that mention the
+// store switch from "opening" to "open" by themselves within an hour of this.
+const STORE_OPENS_AT = Date.parse("2027-01-04T09:00:00+01:00");
+export const STORE_OPENING_LABEL = "Monday 4 January";
+
+export function isStoreOpen(): boolean {
+  return Date.now() >= STORE_OPENS_AT;
+}
+
 export const BUSINESS_PHONE = "+2347088183504";
 export const BUSINESS_PHONE_DISPLAY = "07088183504";
 export const WHATSAPP_URL = `https://wa.me/${BUSINESS_PHONE.replace(/[^0-9]/g, "")}`;
