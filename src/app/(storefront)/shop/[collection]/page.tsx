@@ -17,7 +17,7 @@ export async function generateMetadata({
 
   const copy = COLLECTION_COPY[collection];
   return {
-    title: copy.label,
+    title: copy.metaTitle,
     description: copy.metaDescription,
     alternates: { canonical: `/shop/${collectionParam}` },
   };

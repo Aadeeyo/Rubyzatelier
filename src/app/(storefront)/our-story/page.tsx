@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Our Story",
   description:
-    "Twenty years of searching inspired one destination. The story of why Rubyzatelier exists — based in Ogijo, Ogun State.",
+    "Our family moved to Ogijo in 2016, and buying beautiful clothes always meant leaving town. Here is why we opened Rubyzatelier.",
   alternates: { canonical: "/our-story" },
 };
 
@@ -22,7 +22,7 @@ export default function OurStoryPage() {
           It Started With a Journey
         </h2>
         <div className="mt-4 space-y-3 font-sans text-lg leading-relaxed text-espresso/70">
-          <p>For over 20 years, my family has called Ogijo home.</p>
+          <p>My family has called Ogijo home since 2016.</p>
           <p>
             Some of my earliest memories involve traveling in search of
             beautiful clothing.

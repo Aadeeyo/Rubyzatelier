@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Cormorant_Garamond, Tangerine } from "next/font/google";
 import "./globals.css";
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SERVICE_AREAS, TAGLINE, BUSINESS_ADDRESS, BUSINESS_PHONE, TIKTOK_HANDLE, INSTAGRAM_HANDLE } from "@/lib/site";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SERVICE_AREAS, HOME_TITLE, BUSINESS_ADDRESS, BUSINESS_PHONE, TIKTOK_HANDLE, INSTAGRAM_HANDLE } from "@/lib/site";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -24,7 +24,7 @@ const tangerine = Tangerine({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | ${TAGLINE}`,
+    default: HOME_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -47,12 +47,12 @@ export const metadata: Metadata = {
     locale: "en_NG",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} | ${TAGLINE}`,
+    title: HOME_TITLE,
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} | ${TAGLINE}`,
+    title: HOME_TITLE,
     description: SITE_DESCRIPTION,
   },
 };
@@ -73,6 +73,15 @@ const localBusinessJsonLd = {
     `https://www.instagram.com/${INSTAGRAM_HANDLE}`,
   ],
   areaServed: SERVICE_AREAS,
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "16:00" },
+  ],
   priceRange: "₦₦",
 };
 

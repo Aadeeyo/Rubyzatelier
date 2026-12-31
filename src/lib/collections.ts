@@ -12,6 +12,7 @@ export const COLLECTION_COPY: Record<
   {
     slug: string;
     label: string;
+    metaTitle: string;
     description: string;
     metaDescription: string;
     introParagraph: string;
@@ -21,6 +22,7 @@ export const COLLECTION_COPY: Record<
   OFFICE: {
     slug: "office-edit",
     label: "Office Edit",
+    metaTitle: "Office Wear for Ladies in Ogijo",
     description: "Elegant workwear for ambitious women.",
     metaDescription:
       "Elegant, functional, and affordable fashion curated for women moving confidently through work and everything that follows.",
@@ -31,6 +33,7 @@ export const COLLECTION_COPY: Record<
   SUNDAY: {
     slug: "sunday-edit",
     label: "Sunday Edit",
+    metaTitle: "Church Outfits for Women in Ogijo",
     description: "Feminine pieces designed for worship and fellowship.",
     metaDescription:
       "Discover elegant pieces designed for worship, family gatherings, and the meaningful moments that make Sundays special.",
@@ -41,6 +44,7 @@ export const COLLECTION_COPY: Record<
   DATE: {
     slug: "date-edit",
     label: "Date Edit",
+    metaTitle: "Date Night Dresses and Outfits in Ogijo",
     description: "Effortless styles for meaningful moments.",
     metaDescription:
       "Thoughtfully curated outfits for dates, brunches, conversations, and the beautiful moments that bring people together.",
@@ -51,6 +55,7 @@ export const COLLECTION_COPY: Record<
   CELEBRATION: {
     slug: "celebration-edit",
     label: "Celebration Edit",
+    metaTitle: "Party and Occasion Dresses in Ogijo",
     description: "Statement looks for unforgettable occasions.",
     metaDescription:
       "Discover elegant, affordable styles designed for birthdays, family celebrations, milestones, and every joyful occasion.",
