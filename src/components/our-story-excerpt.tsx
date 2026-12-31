@@ -4,7 +4,7 @@ export function OurStoryExcerpt() {
   return (
     <section className="mx-auto w-full max-w-3xl px-5 py-20 text-center sm:px-8">
       <h2 className="font-display text-3xl text-espresso sm:text-4xl">
-        Twenty years of searching inspired one destination.
+        Ten years in Ogijo inspired one destination.
       </h2>
       <div className="mt-6 space-y-3 font-sans text-lg text-espresso/70">
         <p>For years, finding elegant, celebration-worthy fashion meant leaving home.</p>

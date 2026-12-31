@@ -10,8 +10,8 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with Rubyzatelier — sizing, delivery, pickup, and order questions.",
+  title: "Store Address, Hours and WhatsApp in Ogijo",
+  description: "Visit Rubyzatelier, a women's clothing store in Oriokuta, Ogijo. See our opening hours, WhatsApp number and pickup details.",
   alternates: { canonical: "/contact" },
 };
 

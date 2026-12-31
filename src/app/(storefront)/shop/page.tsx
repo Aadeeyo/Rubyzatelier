@@ -5,9 +5,9 @@ import { SortBar } from "@/components/sort-bar";
 import { EmptyState } from "@/components/empty-state";
 
 export const metadata: Metadata = {
-  title: "Shop All Pieces",
+  title: "Shop Women's Clothes in Ogijo",
   description:
-    "Browse every piece from Rubyzatelier — elegant, affordable fashion for women, based in Ogijo, Ogun State, delivering to Ogijo, Itaoluwo, Lukosi and beyond.",
+    "Affordable women's clothes in Ogijo: dresses, tops, trousers and skirts. Pick up in Oriokuta or get delivery to Itaoluwo, Lukosi and across Nigeria.",
   alternates: { canonical: "/shop" },
 };
 

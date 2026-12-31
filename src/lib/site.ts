@@ -3,9 +3,10 @@ export const SITE_URL = "https://ruby.com.ng";
 export const SITE_NAME = "Rubyzatelier";
 
 export const SITE_DESCRIPTION =
-  "Elegant, affordable fashion curated for women moving effortlessly between work, worship, relationships, and celebration.";
+  "Affordable women's clothing store in Oriokuta, Ogijo. Dresses, office wear, church outfits and party looks. Shop in store or order on WhatsApp, with delivery across Nigeria.";
 
-export const TAGLINE = "Bringing Elegant Fashion Closer to Home";
+// Homepage title in search results: what we are and where, then the brand.
+export const HOME_TITLE = `Women's Clothing Store in Ogijo | ${SITE_NAME}`;
 
 // Local areas served, used for local SEO copy and structured data.
 export const SERVICE_AREAS = ["Ogijo", "Itaoluwo", "Lukosi"];

@@ -14,8 +14,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #0b0b0d 0%, #16161a 60%, #1a2047 100%)",
-          color: "#f4f2ee",
+          background: "linear-gradient(135deg, #1e1a17 0%, #2b231e 60%, #3e3026 100%)",
+          color: "#f3ede3",
         }}
       >
         <div
@@ -23,18 +23,16 @@ export default function OpengraphImage() {
             fontSize: 120,
             fontStyle: "italic",
             fontFamily: "Georgia, serif",
-            background: "linear-gradient(135deg, #7d8085, #ffffff 50%, #7d8085)",
-            backgroundClip: "text",
-            color: "transparent",
+            color: "#f3ede3",
           }}
         >
           Rubyzatelier
         </div>
-        <div style={{ fontSize: 32, letterSpacing: 8, color: "#b6b9bf", marginTop: 8 }}>
-          MÁ RÌN HÒ HÒ
+        <div style={{ fontSize: 36, color: "#d8c7b0", marginTop: 16 }}>
+          Women&apos;s clothing store in Ogijo
         </div>
-        <div style={{ fontSize: 26, color: "#c1443a", marginTop: 28 }}>
-          Tops · Dresses · Jeans for Women &amp; Kids
+        <div style={{ fontSize: 26, color: "#c98a68", marginTop: 28 }}>
+          Fashion that fits your life&apos;s moments
         </div>
       </div>
     ),

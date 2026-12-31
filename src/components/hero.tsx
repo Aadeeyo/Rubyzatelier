@@ -12,6 +12,15 @@ export function Hero() {
         <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-terracotta/15 blur-3xl" />
       </div>
 
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+        className="relative mb-4 font-sans text-sm uppercase tracking-[0.25em] text-cream/80"
+      >
+        Women&apos;s clothing store in Ogijo
+      </motion.p>
+
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
